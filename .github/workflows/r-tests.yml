@@ -1,0 +1,32 @@
+name: R tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Install R dependencies
+        shell: bash
+        run: Rscript R/install_packages.R
+
+      - name: Run automated suite
+        shell: bash
+        run: Rscript R/run_tests.R
+
+      - name: Verify public tree privacy
+        shell: bash
+        run: bash scripts/check_public_tree.sh

@@ -1,0 +1,30 @@
+# PRIVATE SOURCE MATERIAL — NEVER COMMIT
+/attachments.zip
+/html-examples.zip
+/*.zip
+/*.png
+/supplied/
+/docs/Log_Checker_Implementation_Plan_R.md
+
+# Runtime source inputs and private validation material
+*.log
+/tests/real_world/*
+!/tests/real_world/README.md
+
+# Generated output runs (keep only the explanatory placeholder)
+/outputs/*
+!/outputs/README.txt
+
+# R session artifacts
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Editor/tool state
+.claude/
+.vscode/

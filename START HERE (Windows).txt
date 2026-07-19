@@ -1,0 +1,61 @@
+SAS LOG CHECKER REVIEW TOOL — WINDOWS QUICK START
+==================================================
+
+Keep this entire folder together. You may put the whole folder anywhere,
+including the Desktop.
+
+BEFORE EXTRACTING A DOWNLOADED ZIP
+---------------------------------
+Right-click the ZIP -> Properties -> tick Unblock -> OK, then extract it.
+This helps avoid Windows "Run anyway" restrictions.
+
+FIRST TIME ONLY
+---------------
+1. Install R if needed:
+   https://cran.r-project.org/bin/windows/base/
+
+2. Open the "windows" folder.
+
+3. Double-click:
+   1-Install-Packages.bat
+
+Packages install into your personal R library when Program Files is read-only.
+Administrator rights are not normally required.
+
+RUN THE CHECKER
+---------------
+Default terminal flow:
+
+  Double-click windows\2-Run-Log-Checker.bat
+
+Paste the folder containing the checker HTML files and press Enter.
+Windows drive paths, UNC network paths, and surrounding quotes are accepted.
+
+Prefer a folder chooser?
+
+  Double-click windows\2b-Run-With-Folder-Picker.bat
+
+The source folder is READ ONLY. The tool ignores .log and all non-HTML files.
+Each run writes one HTML report and one CSV audit under:
+
+  outputs\YYYYMMDD_HHMMSS\
+
+RUN THE COMPLETE TEST SUITE
+---------------------------
+Double-click:
+
+  windows\3-Run-Tests.bat
+
+Expected result:
+
+  133 passed, 0 failed, 0 warnings
+
+COMMAND PROMPT (OPTIONAL)
+-------------------------
+From the project folder:
+
+  Rscript R\install_packages.R
+  Rscript R\run_tests.R
+  Rscript R\run_log_checker_paths.R "C:\full\path\to\source-folder"
+
+Do not move individual scripts or launchers out of this folder.

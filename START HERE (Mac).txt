@@ -1,0 +1,55 @@
+SAS LOG CHECKER REVIEW TOOL — MAC QUICK START
+==============================================
+
+Keep this entire folder together. You may put the whole folder anywhere,
+including the Desktop.
+
+FIRST TIME ONLY
+---------------
+1. Install R if needed:
+   https://cran.r-project.org/bin/macosx/
+
+2. Open the "macos" folder.
+
+3. Double-click:
+   1-Install-Packages.command
+
+   If macOS blocks it, right-click the file, choose Open, then choose Open again.
+   No programming knowledge is needed.
+
+RUN THE CHECKER
+---------------
+Default terminal flow:
+
+  Double-click macos/2-Run-Log-Checker.command
+
+Paste the folder containing the checker HTML files and press Return.
+
+Prefer a folder chooser?
+
+  Double-click macos/2b-Run-With-Folder-Picker.command
+
+The source folder is READ ONLY. The tool ignores .log and all non-HTML files.
+Each run writes one HTML report and one CSV audit under:
+
+  outputs/YYYYMMDD_HHMMSS/
+
+RUN THE COMPLETE TEST SUITE
+---------------------------
+Double-click:
+
+  macos/3-Run-Tests.command
+
+Expected result:
+
+  133 passed, 0 failed, 0 warnings
+
+TERMINAL COMMANDS (OPTIONAL)
+----------------------------
+From the project folder:
+
+  Rscript R/install_packages.R
+  Rscript R/run_tests.R
+  Rscript R/run_log_checker_paths.R "/full/path/to/source-folder"
+
+Do not move individual scripts or launchers out of this folder.

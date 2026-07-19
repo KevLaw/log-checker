@@ -112,6 +112,39 @@ path_to_file_uri <- function(path) {
   paste0("file://", .encode_uri_path(path))
 }
 
+.is_link_path <- function(paths, source_root) {
+  if (!length(paths)) return(logical())
+
+  link_targets <- Sys.readlink(paths)
+  link_targets[is.na(link_targets)] <- ""
+  detected <- nzchar(link_targets)
+
+  # Sys.readlink() is unavailable on Windows. Current R resolves Windows
+  # reparse-point targets in normalizePath(), so compare the canonical target
+  # with the literal top-level path assembled from the already-canonical root.
+  canonical <- vapply(
+    paths,
+    function(path) {
+      tryCatch(
+        normalizePath(path, winslash = "/", mustWork = TRUE),
+        error = function(error) NA_character_
+      )
+    },
+    character(1)
+  )
+  literal <- gsub(
+    "\\\\",
+    "/",
+    file.path(source_root, basename(paths)),
+    fixed = TRUE
+  )
+  if (.Platform$OS.type == "windows") {
+    canonical <- tolower(canonical)
+    literal <- tolower(literal)
+  }
+  detected | (!is.na(canonical) & canonical != literal)
+}
+
 discover_html_files <- function(source_root) {
   source_root <- clean_input_path(source_root)
   if (!nzchar(source_root)) stop("No source folder was provided.", call. = FALSE)
@@ -128,8 +161,7 @@ discover_html_files <- function(source_root) {
   )
   entries <- entries[file.exists(entries) & !dir.exists(entries)]
   if (length(entries)) {
-    links <- Sys.readlink(entries)
-    entries <- entries[!nzchar(links)]
+    entries <- entries[!.is_link_path(entries, source_root)]
   }
   html <- entries[grepl("\\.html$", basename(entries), ignore.case = TRUE)]
   html <- sort(html, method = "radix")

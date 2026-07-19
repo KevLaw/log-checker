@@ -132,12 +132,7 @@ path_to_file_uri <- function(path) {
     },
     character(1)
   )
-  literal <- gsub(
-    "\\\\",
-    "/",
-    file.path(source_root, basename(paths)),
-    fixed = TRUE
-  )
+  literal <- file.path(source_root, basename(paths))
   if (.Platform$OS.type == "windows") {
     canonical <- tolower(canonical)
     literal <- tolower(literal)
@@ -151,7 +146,7 @@ discover_html_files <- function(source_root) {
   if (!dir.exists(source_root)) {
     stop("Source folder not found: ", source_root, call. = FALSE)
   }
-  source_root <- normalizePath(source_root, mustWork = TRUE)
+  source_root <- normalizePath(source_root, winslash = "/", mustWork = TRUE)
   entries <- list.files(
     source_root,
     full.names = TRUE,
